@@ -1,116 +1,168 @@
 # Retail Analytics & Customer Segmentation
 
-## Project Overview
+*A Python-based retail data analysis project exploring sales performance, customer behaviour, and purchasing patterns.*
 
-An end-to-end retail analytics project using Python to clean,
-analyse, and extract business insights from a real-world
-online retail transaction dataset.
+## About the Project
 
-The project includes sales analysis, customer purchasing
-behaviour, product performance, country-wise performance,
-and RFM-based customer segmentation.
+I built this project to get hands-on experience working with a real-world retail dataset and understand how data can help a business make better decisions.
 
-## Dataset
+The project started with a simple question:
 
-- Source: UCI Machine Learning Repository
-- Dataset: Online Retail
-- Records: 541,909 original transactions
-- Period: December 2010 – December 2011
-- License: CC BY 4.0
-- DOI: 10.24432/C5BW33
+**What can we learn about a retail business by looking closely at its sales and customer data?**
 
-Source:
-https://archive.ics.uci.edu/dataset/352/online+retail
+To explore this, I worked with the Online Retail dataset from the UCI Machine Learning Repository. It contains more than 500,000 transaction records from an online retail business.
 
-## Technologies Used
+I used Python to clean the data, explore sales trends, identify important products and markets, and understand how customers interact with the business.
+
+One of the most interesting parts of this project was using RFM analysis to group customers according to their purchasing behaviour.
+
+This project helped me put Python, Pandas, data analysis, and visualization concepts into practice on a much larger dataset than the small examples I had worked with before.
+
+## What I Worked On
+
+Throughout this project, I explored several areas of retail analytics:
+
+- **Data Cleaning:** Checked missing values, identified duplicate records, and investigated unusual transactions.
+- **Sales Analysis:** Examined overall sales performance and purchasing patterns.
+- **Product Analysis:** Identified products contributing the most to transaction value.
+- **Country Analysis:** Compared sales performance across different countries.
+- **Monthly Trends:** Explored how sales changed over the available months.
+- **Customer Analysis:** Studied customer spending and repeat purchasing behaviour.
+- **RFM Analysis:** Used Recency, Frequency, and Monetary values to understand customer behaviour.
+- **Customer Segmentation:** Grouped customers into meaningful categories using RFM scores.
+
+## A Look at the Data
+
+Here are a few numbers from the analysis:
+
+| Metric | Result |
+|---|---:|
+| Original records | 541,909 |
+| Records after duplicate removal | 536,641 |
+| Duplicate records removed | 5,268 |
+| Filtered sales records | 524,877 |
+| Unique invoices | 19,959 |
+| Identified customers | 4,338 |
+| Filtered sales transaction value | £10,631,048.74 |
+
+The filtered sales value represents the transaction total from the analytical sales subset. It should not be interpreted as business profit.
+
+## Understanding the Customers
+
+I used RFM analysis to understand customers from three perspectives:
+
+- **Recency:** How recently did a customer make a purchase?
+- **Frequency:** How many orders did the customer place?
+- **Monetary:** How much did the customer spend?
+
+Based on these values, I created six customer segments:
+
+| Customer Segment | Number of Customers |
+|---|---:|
+| Potential Customers | 1,172 |
+| Lost Customers | 1,074 |
+| Loyal Customers | 774 |
+| At Risk Customers | 661 |
+| Best Customers | 347 |
+| Recent Customers | 310 |
+
+### What I found interesting
+
+The Best Customers segment contained only 347 customers, but it accounted for approximately 43.9% of spending among customers with identified IDs.
+
+When Best and Loyal Customers were considered together, they contributed approximately 65.9% of identified-customer spending.
+
+I found this particularly interesting because it showed that a relatively small group of customers accounted for a substantial share of historical spending.
+
+These results also helped me understand why customer segmentation can be useful when planning retention and marketing strategies.
+
+## Some Visual Insights
+
+### Customer Segment Distribution
+
+![Customer Segment Distribution](charts/customer_segment_distribution.png)
+
+### Revenue Contribution by Customer Segment
+
+![Revenue Contribution by Customer Segment](charts/revenue_by_customer_segment.png)
+
+## Tools and Technologies
+
+These are the tools I used while working on this project:
 
 - Python
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
-- Jupyter Notebook / Google Colab
-- Excel
+- Jupyter Notebook
+- Google Colab
+- Microsoft Excel
+- Git and GitHub
 
-## Project Workflow
+## Project Files
 
-1. Data loading and inspection
-2. Missing-value analysis
-3. Duplicate detection and removal
-4. Transaction classification
-5. Data cleaning and validation
-6. Sales performance analysis
-7. Country-wise sales analysis
-8. Monthly sales analysis
-9. Product performance analysis
-10. Customer purchasing analysis
-11. RFM scoring
-12. Customer segmentation
-13. Business insights and visualizations
-14. Export of analytical results
+| File | Description |
+|---|---|
+| `Project_02_Professional_Retail_Analytics.ipynb` | Main analysis notebook |
+| `Executive_Summary.md` | Summary of the business findings |
+| `Retail_Analytics_Report.xlsx` | Excel workbook containing analysis tables |
+| `customer_rfm_segments.csv` | Customer-level RFM results |
+| `customer_segment_summary.csv` | Customer segment statistics |
+| `country_sales_analysis.csv` | Country-wise sales results |
+| `monthly_sales_analysis.csv` | Monthly sales results |
+| `product_sales_analysis.csv` | Product-wise sales results |
+| `charts/` | Project visualizations |
 
-## Key Results
+The two large transaction CSV exports are kept in the local project package rather than uploaded to GitHub.
 
-| Metric | Result |
-|---|---:|
-| Original records | 541,909 |
-| Cleaned records | 536,641 |
-| Duplicate records removed | 5,268 |
-| Filtered sales records | 524,877 |
-| Filtered sales value | £10,631,048.74 |
-| Unique invoices | 19,959 |
-| Identified customers | 4,338 |
+## How to Run the Project
 
-## Customer Segmentation
+If you want to explore the analysis yourself:
 
-Six customer segments were created using rule-based RFM scoring:
+1. Download the original dataset from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/352/online+retail).
+2. Extract the `Online Retail.xlsx` file.
+3. Open the notebook using Google Colab or Jupyter Notebook.
+4. Upload the dataset when prompted by the notebook.
+5. Run the cells in sequence to follow the analysis.
 
-- Best Customers
-- Loyal Customers
-- Potential Customers
-- At Risk Customers
-- Lost Customers
-- Recent Customers
+## A Few Things to Keep in Mind
 
-Best Customers generated approximately 36.7% of
-identified-customer spending.
+This dataset contains historical transactions from December 2010 to December 2011, so the findings should not be treated as a picture of today's retail market.
 
-## Project Deliverables
+Some transactions do not contain customer IDs. I kept these records for overall sales analysis but excluded them from customer-level RFM analysis.
 
-- Cleaned transaction dataset
-- Filtered sales dataset
-- Customer RFM analysis
-- Customer segment summary
-- Country-wise sales analysis
-- Monthly sales analysis
-- Product sales analysis
-- Excel analytical workbook
-- Customer segmentation visualizations
+I also investigated unusual quantities and transaction records instead of automatically treating every unusual value as an error.
 
-## Important Data Limitations
+The dataset ends on December 9, 2011, so the final month's data is incomplete.
 
-- The dataset contains historical transactions from 2010–2011.
-- Some records have missing CustomerID values.
-- Missing CustomerID records are retained in overall sales
-  analysis but excluded from customer-level RFM analysis.
-- Negative-quantity and zero-price operational records
-  are handled separately from the filtered sales dataset.
-- Unusually large transactions are flagged for investigation,
-  not automatically assumed to be errors.
-- The filtered sales value is an analytical transaction total,
-  not a verified accounting or profit figure.
-- The December 2011 data ends on December 9 and is incomplete.
+## What I Learned
 
-## Author
+Working on this project gave me practical experience with:
 
-Developed as a professional data analytics portfolio project.
+- Handling and cleaning a large dataset using Pandas.
+- Investigating missing values, duplicates, and unusual records.
+- Performing exploratory data analysis.
+- Creating meaningful charts from raw data.
+- Analysing customer purchasing behaviour.
+- Applying RFM scoring and customer segmentation.
+- Turning analysis results into understandable business insights.
+- Organising a project and publishing it using Git and GitHub.
 
-## License and Attribution
+I'm treating this project as an important step in my journey towards becoming a better data analyst and building stronger practical skills in Python.
 
-Dataset provided by the UCI Machine Learning Repository.
+## Dataset Credit
 
-Chen, D. (2015). Online Retail [Dataset].
-UCI Machine Learning Repository.
-https://doi.org/10.24432/C5BW33
+The dataset used in this project comes from:
 
-Dataset licensed under CC BY 4.0.
+**Online Retail — UCI Machine Learning Repository**
+
+Chen, D. (2015). Online Retail.  
+[Dataset page](https://archive.ics.uci.edu/dataset/352/online+retail)  
+[DOI: 10.24432/C5BW33](https://doi.org/10.24432/C5BW33)
+
+Licensed under CC BY 4.0.
+
+---
+
+**Thanks for taking the time to explore my project!**
