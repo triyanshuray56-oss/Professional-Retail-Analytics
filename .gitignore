@@ -1,0 +1,8 @@
+﻿cleaned_transactions.csv
+paid_sales_analysis.csv
+
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+Thumbs.db
